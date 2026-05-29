@@ -2,7 +2,7 @@
 
 import { useSearchParams, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
+import {  Suspense,useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import {
   ArrowLeft, MapPin, Navigation,
@@ -21,7 +21,7 @@ const VEHICLE_META: any = {
   truck:   { label: "Truck",   Icon: Truck },
 };
 
-export default function SearchPage() {
+ function SearchContent() {
   const params = useSearchParams();
   const router = useRouter();
 
@@ -54,6 +54,7 @@ export default function SearchPage() {
       setLoading(false);
     }
   }
+
 
   useEffect(() => {
     if (!pickupLat || !pickupLng) return;
@@ -257,5 +258,14 @@ export default function SearchPage() {
         </div>
       </motion.div>
     </div>
+  );
+}
+
+
+export default function SearchPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <SearchContent />
+    </Suspense>
   );
 }
